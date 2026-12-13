@@ -55,6 +55,7 @@ export function ContactForm() {
       // Caso contrário, adicionaremos eles formatados na coluna 'origem' para segurança.
       const origemSegura = `Portfólio | Emp: ${data.company || 'N/A'} | Cargo: ${data.role || 'N/A'}`;
 
+      if (!supabase) throw new Error("Supabase unavailable");
       const { error } = await supabase.from('leads').insert([
         { 
           nome: data.name, 
@@ -106,7 +107,7 @@ export function ContactForm() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-slate-50/80 dark:bg-slate-950/80 border-t border-slate-200/50 dark:border-slate-800/50 z-0">
+    <section id="brief" className="py-24 relative overflow-hidden bg-slate-50/80 dark:bg-slate-950/80 border-t border-slate-200/50 dark:border-slate-800/50 z-0">
       
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none -z-10"></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 dark:bg-primary/10 blur-[150px] rounded-full pointer-events-none -z-10"></div>
